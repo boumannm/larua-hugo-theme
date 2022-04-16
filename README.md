@@ -1,6 +1,9 @@
 ## larua-hugo
 A spinoff of [Larua](https://github.com/spookthemes/larua-ghost-theme) for the [Hugo](https://gohugo.io/) static site generator. 
 
+# Support Window
+Initial release - April 2022
+
 # Main Features
 - UI optimised for different form factors (phone/tablet/pc)
 - Ability to set your own publication icon and publication logo.
