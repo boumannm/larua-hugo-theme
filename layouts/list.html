@@ -1,9 +1,11 @@
+{{- /* Sections (e.g. /posts/) and taxonomy terms (e.g. /tags/film/):
+  paginated cards for the pages they contain. */ -}}
 {{ define "main" }}
 <div class="row page-row">
   <h1 class="col-12 text-center">{{ .Title }}</h1>
   {{- $paginator := .Paginate .RegularPages }}
   {{- range $paginator.Pages }}
-    {{- partial "post-card.html" (dict "page" . "class" "col col-sm-12 col-md-6 col-lg-4") }}
+    {{- partial "post-card.html" (dict "page" . "class" "col-12 col-md-6 col-lg-4") }}
   {{- end }}
   {{- partial "pagination.html" . }}
 </div>

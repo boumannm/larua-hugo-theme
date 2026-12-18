@@ -1,25 +1,40 @@
+{{- /* Navigation bar (main menu, language switch, dark mode toggle) and the
+  site-wide cover image (site.Params.header). Context: page. */ -}}
 <header>
-  <nav class="navbar navbar-expand-md navbar-dark justify-content-start">
-    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarNav" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+  <nav class="navbar navbar-expand-md navbar-dark justify-content-start" aria-label="{{ site.Title }}">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="{{ T "toggleNavigation" }}">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="logo-fixed d-flex d-sm-flex d-md-flex d-lg-flex">
+    <div class="logo-fixed d-flex">
       <a href="{{ site.Home.RelPermalink }}"><img src="{{ site.Params.logo | relURL }}" alt="{{ site.Title }}" class="logo-nav navbar-brand hvr-rotate"></a>
     </div>
     <div class="brand-logo">{{ site.Title }}</div>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         {{- range site.Menus.main }}
+        {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
         <li class="menu-item">
-          <a class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}" href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          <a class="nav-link{{ if $current }} active{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
         </li>
+        {{- end }}
+        {{- if hugo.IsMultilingual }}
+          {{- range .Translations }}
+        <li class="menu-item language-switch">
+          <a class="nav-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" {{- with .Language.Label }} title="{{ . }}"{{ end }}>{{ .Language.Lang }}</a>
+        </li>
+          {{- end }}
         {{- end }}
       </ul>
     </div>
+    {{- if ne site.Params.darkMode false }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ T "toggleTheme" }}" title="{{ T "toggleTheme" }}">
+      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+    </button>
+    {{- end }}
   </nav>
 </header>
 {{- with site.Params.header }}
-<div class="d-none d-sm-block d-md-block d-lg-block tag_head_wrap">
-  <div class="tag_heading_home text-center" style="background-image: url('{{ . | relURL }}'); background-repeat: no-repeat; background-size: cover;"></div>
+<div class="d-none d-sm-block tag_head_wrap">
+  <div class="tag_heading_home site-cover"></div>
 </div>
 {{- end }}

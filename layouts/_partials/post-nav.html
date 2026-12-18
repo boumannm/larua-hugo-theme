@@ -1,0 +1,13 @@
+{{- /* Links to the newer and older post in the same section. Context: page. */ -}}
+{{- $newer := .NextInSection }}
+{{- $older := .PrevInSection }}
+{{- if or $newer $older }}
+<nav class="post-nav" aria-label="{{ T "postNavigation" }}">
+  {{- with $older }}
+  <a class="post-nav-prev" href="{{ .RelPermalink }}" rel="prev"><small>&laquo; {{ T "olderPost" }}</small>{{ .LinkTitle }}</a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="post-nav-next" href="{{ .RelPermalink }}" rel="next"><small>{{ T "newerPost" }} &raquo;</small>{{ .LinkTitle }}</a>
+  {{- end }}
+</nav>
+{{- end }}

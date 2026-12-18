@@ -1,10 +1,21 @@
+{{- /* Author box below a post: avatar, site.Params.authorbio (Markdown) and
+  social links. Hidden when there is neither a bio nor social links.
+  Context: page. */ -}}
+{{- $social := partial "social-links.html" . }}
+{{- if or site.Params.authorbio $social }}
 <section class="author-profile">
   <div class="row">
-    <div class="col-sm-2 col-md-2">
-      <img src="{{ site.Params.avatar | relURL }}" class="avatar" title="{{ .Params.author }}" alt="{{ .Params.author }}">
+    <div class="col-sm-2">
+      <img src="{{ site.Params.avatar | relURL }}" class="avatar" alt="{{ .Params.author | default site.Params.author }}" loading="lazy">
     </div>
     <div class="col-sm-10 author-bio-text">
-      {{ site.Params.authorbio | markdownify }}
+      {{- with site.Params.authorbio }}
+      {{ . | markdownify }}
+      {{- end }}
+      {{- with $social }}
+      <p class="author-social">{{ . }}</p>
+      {{- end }}
     </div>
   </div>
 </section>
+{{- end }}

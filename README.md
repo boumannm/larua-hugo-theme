@@ -1,89 +1,197 @@
-## larua-hugo
-A spinoff of [Larua](https://github.com/spookthemes/larua-ghost-theme) for the [Hugo](https://gohugo.io/) static site generator. 
+# Larua for Hugo
 
-# Support Window
-Initial release - April 2022
+A card-based blog theme for [Hugo](https://gohugo.io/), a spinoff of the
+[Larua](https://github.com/spookthemes/larua-ghost-theme) theme for Ghost.
 
-# Main Features
-- UI optimised for different form factors (phone/tablet/pc)
-- Ability to set your own publication icon and publication logo.
-- Set cover- and featured-post images in config.
-- Navigation configurable via config.
-- Author section at the bottom of each post includes avatar, user bio and socials.
-- Shows related posts (by primary tag) below a post.
+![Larua for Hugo](images/screenshot.png)
 
-![Larua](https://github.com/boumannm/larua/raw/master/assets/screenshot-desktop.png)
+## What's new in 2.0
 
-## Prerequisites
-- Step 1: Install [Hugo](https://gohugo.io/installation/) **v0.158.0 or newer** (tested with v0.172.3).
-- Step 2: Clone Larua-Hugo's repository in your Hugo's **themes** directory.
+Version 2.0 is a rewrite for current Hugo. The 1.x theme no longer builds on
+current Hugo versions; this one needs **Hugo 0.172.0 or newer**.
 
+- **Current Hugo standards.** New template layout (`_partials/`, `_markup/`,
+  `home.html`, `page.html`), `hugo.Generator`, `site.*`, minimum version
+  declared in `hugo.toml`.
+- **Dark mode.** Follows the visitor's system setting, has a toggle in the
+  navbar and remembers the choice. Turn it off with `params.darkMode = false`.
+- **Image processing.** Featured and Markdown images from page bundles or
+  `assets/` are resized, converted to WebP and lazy-loaded.
+- **Markdown extras.** Heading anchors, an optional table of contents,
+  GitHub-style alerts (`> [!NOTE]`) and image captions.
+- **Better posts.** Reading time, localized dates, an "Updated" date,
+  newer/older post links, and related posts that actually show up.
+- **SEO and sharing.** Open Graph, Twitter/X cards and schema.org metadata,
+  with your featured image as the share image.
+- **Updated libraries.** Bootstrap 5.3.9 (CSS and JS now match), Font Awesome
+  7.3.1. jQuery and the unmaintained Web Font Loader are gone.
+- **Self-hosted fonts.** No requests to Google Fonts.
+- **Multilingual.** English and Dutch strings included, plus a language switch.
+- **Accessibility.** Valid HTML on every page, a skip link, labelled
+  navigation, readable contrast and reduced-motion support.
+- **Extension points.** Add your own code through `hooks/head-end.html`,
+  `hooks/body-end.html` and `comments.html` without copying theme files.
+- **About half the CSS removed.** Unused rules from the Ghost theme are gone and
+  colours are now CSS custom properties.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full list, including what to change
+when upgrading from 1.x.
+
+## Features
+
+- Responsive card layout for phones, tablets and desktops
+- Dark mode with system detection and a toggle
+- Featured images with automatic resizing and WebP
+- Table of contents, heading anchors, alerts and figure captions
+- Related posts by tag and category
+- Author box with bio and social links (X, Bluesky, Mastodon, GitHub,
+  Instagram, LinkedIn)
+- Pagination, taxonomy pages and a 404 page
+- Open Graph, Twitter/X cards and schema.org
+- Disqus comments and Google Analytics through Hugo's built-in services
+- English and Dutch; add your own language in `i18n/`
+
+## Quick start
+
+1. Install [Hugo](https://gohugo.io/installation/) **0.172.0 or newer**.
+2. Add the theme to your site:
+
+   ```sh
+   git clone https://github.com/boumannm/larua-hugo-theme themes/larua-hugo-theme
+   ```
+
+3. Set `theme = "larua-hugo-theme"` in your `hugo.toml` (full example below).
+4. Create a post. The archetype fills in the front matter:
+
+   ```sh
+   hugo new content posts/my-first-post.md
+   ```
+
+5. Run `hugo server` and open <http://localhost:1313/>.
+
+To try the theme before setting up your own site, run the example site from
+the theme folder:
+
+```sh
+hugo server -s exampleSite --themesDir ../..
 ```
-git clone https://github.com/boumannm/larua-hugo-theme themes/larua-hugo-theme
-```
 
-# Larua-Hugo's base
-Larua uses the following libraries;
-- Bootstrap (4.5 CSS, 5.0 JS)
-- jQuery (3.6.x)
-- Font Awesome 5
-- Webfontloader 1.6.28
+## Configuration
 
+A complete `hugo.toml`. Every `params` value is optional; the theme ships
+defaults for the images.
 
-## hugo.toml sample
 ```toml
-baseURL = "https://larua-hugo.mydomain.com/"
+baseURL = "https://example.org/"
 locale = "en-us"
-title = "Larua for Hugo"
+title = "My blog"
 theme = "larua-hugo-theme"
+copyright = "© 2026 Jane Doe"
 
 [pagination]
-    pagerSize = 9
+  pagerSize = 9
 
 [[menu.main]]
-    name = "Home"
-    weight = 1
-    url = "/"
+  name = "Home"
+  pageRef = "/"
+  weight = 1
 [[menu.main]]
-    name = "Github repo"
-    weight = 2
-    url  = "https://github.com/boumannm/larua-hugo-theme"
-[[menu.main]]
-    name = "About Michael Boumann"
-    weight = 3
-    url  = "https://michaelboumann.com"
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 2
 
 [params]
-    logo = "/images/logo.png"
-    bgpattern = "/images/bgpattern.png"
-    header = "/images/header/header.jpg"
-    description = "Used for the meta description and social cards."
+  description = "Shown in search results and social cards."
+  author = "Jane Doe"
+  logo = "/images/logo.png"
+  bgpattern = "/images/bgpattern.png"
+  header = "/images/header/header.jpg"
+  avatar = "/images/avatar/avatar.jpg"
+  authorbio = "Jane writes about travel. **Markdown** works here."
+  # darkMode = false        # light only, no toggle
+  # dateFormat = ":date_long"
 
-    avatar = "/images/avatar/avatar.jpg"
-    authorbio = "This is my biography. It's amazing really."
-
-    [params.social]
-        twitter = "yourhandle"   # optional; shows the Twitter icon in the footer
+  [params.social]
+    twitter = "janedoe"      # user name, also used for Twitter/X cards
+    github = "janedoe"
+    # bluesky = "janedoe.bsky.social"
+    # mastodon = "https://mastodon.social/@janedoe"
 
 [taxonomies]
-   tag = "tags"
-   category = "categories"
+  tag = "tags"
+  category = "categories"
+
+# Recommended: lets the theme turn titled images into <figure>s and style
+# code blocks for light and dark mode.
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.highlight]
+  noClasses = false
 ```
 
-## Content sample
-Run `hugo new content posts/my-post.md` (the theme's archetype fills in the front matter), or create .md files with the following format in the content folder. Posts need `type: post` to appear on the homepage.
+All options are described in [docs/configuration.md](docs/configuration.md).
 
-```
+## Writing posts
+
+Posts need `type: post` to appear on the home page.
+
+```yaml
 ---
-title: "My First Post"
-date: 2019-06-07T16:25:53+02:00
-draft: false
-author: "John Doe"
-featured: /images/posts/post1.jpg
+title: "My first post"
+date: 2026-12-18T10:00:00+01:00
+author: "Jane Doe"
+description: "One sentence for search results and social cards."
+featured: cover.jpg     # page bundle, assets/, static/ or a URL
 type: post
-categories: [cat1,cat3]
-tags: [new,content,tags]
+toc: true               # optional table of contents
+categories: [travel]
+tags: [hiking, mountains]
 ---
-
-Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
 ```
+
+Front matter fields, alerts, images and the other Markdown features are covered
+in [docs/content.md](docs/content.md).
+
+## Customizing
+
+Override any template by putting a file with the same path in your project's
+`layouts/` folder. To add analytics, scripts or styles, override one of the
+empty hook partials instead:
+
+- `layouts/_partials/hooks/head-end.html`: end of `<head>`
+- `layouts/_partials/hooks/body-end.html`: end of `<body>`
+- `layouts/_partials/comments.html`: replace Disqus with giscus or anything else
+
+Colours and fonts are CSS custom properties (`--larua-*`). See
+[docs/customization.md](docs/customization.md).
+
+## Libraries
+
+| Library | Version | Loaded from |
+| --- | --- | --- |
+| Bootstrap (CSS and JS) | 5.3.9 | jsDelivr, with Subresource Integrity |
+| Font Awesome Free | 7.3.1 | jsDelivr, with Subresource Integrity |
+| Caudex, Lalezar, Libre Franklin | Fontsource 5.3.1 | self-hosted in `static/fonts/` |
+
+The fonts are licensed under the SIL Open Font License; the license texts are in
+`static/fonts/`. [docs/maintenance.md](docs/maintenance.md) explains how to
+update the libraries.
+
+## Development
+
+The theme itself needs only Hugo. The lint tools need Node.js 22.22.2,
+24.15 or 26 and later:
+
+```sh
+npm install
+npm run lint    # builds exampleSite, then html-validate, stylelint and ESLint
+```
+
+GitHub Actions runs the same checks with Hugo 0.172.0 and 0.172.3 on every push
+and pull request. Dependabot opens weekly update PRs for the actions and the lint
+tools.
+
+## License
+
+[GPL-3.0](LICENSE). The demo images in `static/images/` and the fonts in
+`static/fonts/` keep their own licenses.

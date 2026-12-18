@@ -1,0 +1,16 @@
+# Weekly update PRs for the CI actions and the lint tooling in package.json.
+# Bootstrap, Font Awesome and the fonts are pinned in layouts/_partials/head.html
+# and static/fonts/; see docs/maintenance.md for how to update those.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      lint-tools:
+        patterns: ["*"]

@@ -13,3 +13,8 @@ $RECYCLE.BIN/
 # Hugo build artifacts
 /resources/_gen/
 .hugo_build.lock
+
+# Lint tooling
+node_modules
+/exampleSite/public/
+/exampleSite/resources/

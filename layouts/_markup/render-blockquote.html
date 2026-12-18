@@ -1,0 +1,14 @@
+{{- /* Blockquotes, plus GitHub-style alerts:  > [!NOTE] / [!TIP] /
+  [!IMPORTANT] / [!WARNING] / [!CAUTION]. */ -}}
+{{- if eq .Type "alert" }}
+  {{- $styles := dict "note" "info" "tip" "success" "important" "primary" "warning" "warning" "caution" "danger" }}
+  {{- $type := lower .AlertType }}
+<blockquote class="alert alert-{{ index $styles $type | default "secondary" }} alert-quote">
+  <p class="alert-heading">{{ with .AlertTitle }}{{ . }}{{ else }}{{ or (T $type) (title $type) }}{{ end }}</p>
+  {{ .Text }}
+</blockquote>
+{{- else }}
+<blockquote{{ with .Attributes.cite }} cite="{{ . }}"{{ end }}>
+  {{ .Text }}
+</blockquote>
+{{- end }}

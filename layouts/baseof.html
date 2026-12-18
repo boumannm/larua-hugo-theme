@@ -1,13 +1,17 @@
+{{- /* Base template: the HTML shell every page is rendered into. Page templates
+  fill the "main" block. */ -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
   {{- partial "head.html" . }}
 </head>
-<body{{ with site.Params.bgpattern }} style="background-image: url('{{ . | relURL }}')"{{ end }}>
+<body>
+  <a class="visually-hidden-focusable" href="#content">{{ T "skipToContent" }}</a>
   {{- partial "header.html" . }}
   <main id="content">
     {{- block "main" . }}{{ end }}
   </main>
-  {{- partial "footer.html" . }}
+  {{- partialCached "footer.html" . }}
+  {{- partial "hooks/body-end.html" . }}
 </body>
 </html>

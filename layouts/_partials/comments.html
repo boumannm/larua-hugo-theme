@@ -1,0 +1,8 @@
+{{- /* Comments below a post. Uses Hugo's embedded Disqus partial when
+  services.disqus.shortname is set; override this partial for other systems
+  (giscus, utterances, ...). Disable per post with `comments: false`. */ -}}
+{{- if and site.Config.Services.Disqus.Shortname (ne .Params.comments false) }}
+<section class="post-comments">
+  {{ partial "disqus.html" . | strings.TrimSpace | safeHTML }}
+</section>
+{{- end }}

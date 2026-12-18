@@ -1,5 +1,11 @@
-# Theme-level configuration. Project settings in the site's own hugo.toml win.
+# Theme defaults. Anything set in the project's own hugo.toml wins.
+
 [module.hugoVersion]
-  # _partials/, home.html/page.html templates (v0.146) and
-  # site.Language.Locale (v0.158) are required.
-  min = "0.158.0"
+  # Tested with v0.172.3. Older versions are not supported.
+  min = "0.172.0"
+
+[params]
+  logo = "/images/logo.png"
+  bgpattern = "/images/bgpattern.png"
+  header = "/images/header/header.jpg"
+  avatar = "/images/avatar/avatar.jpg"
