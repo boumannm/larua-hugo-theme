@@ -1,11 +1,11 @@
 # Changelog
 
-## 2.0.0 (2026-12-18)
+## 1.0.0 (2026-12-18)
 
-A rewrite for current Hugo. The 1.x theme stopped building on recent Hugo
+A rewrite for current Hugo. The 0.6.x theme stopped building on recent Hugo
 versions because `.Hugo.Generator` was removed.
 
-### Upgrading from 1.x
+### Upgrading from 0.6.x
 
 1. Use **Hugo 0.172.0 or newer**. Older versions print a compatibility warning.
 2. Rename `config.toml` to `hugo.toml` (recommended, not required).
@@ -15,7 +15,7 @@ versions because `.Hugo.Generator` was removed.
 4. The theme folder is called `larua-hugo-theme` when you clone it, so set
    `theme = "larua-hugo-theme"`. The old README said `larua-hugo`.
 5. The footer Twitter link now comes from `params.social.twitter`. Without it,
-   no Twitter/X icon is shown (1.x linked to `twitter.com/#`).
+   no Twitter/X icon is shown (0.6.x linked to `twitter.com/#`).
 6. If you overrode theme templates, move them: `layouts/partials/` becomes
    `layouts/_partials/`, and `layouts/_default/single.html` becomes
    `layouts/page.html`.
@@ -27,7 +27,7 @@ versions because `.Hugo.Generator` was removed.
 - New template layout: `baseof.html`, `home.html`, `list.html`, `page.html`,
   `taxonomy.html`, `404.html`, `_partials/` and `_markup/`. Removed
   `_default/` and the unused top-level `partials/` folder.
-- `baseof.html` is now the only HTML shell. In 1.x every template built its
+- `baseof.html` is now the only HTML shell. In 0.6.x every template built its
   own page, and `head.html` emitted `<html><body><head>` in the wrong order.
 - `.Hugo.Generator` → `hugo.Generator`, `.Site` → `site`.
 - Minimum version declared in `hugo.toml` (`[module.hugoVersion] min`)
@@ -37,7 +37,7 @@ versions because `.Hugo.Generator` was removed.
 - JavaScript is bundled with `js.Build` (esbuild).
 - Category and tag links come from `.GetTerms`. The hand-built
   `/categories/...` URLs broke on names with spaces or capitals.
-- The home page lists `site.RegularPages` with `type: post`. In 1.x it used
+- The home page lists `site.RegularPages` with `type: post`. In 0.6.x it used
   `.Pages`, which on the home page only returns sections.
 - Theme defaults for `logo`, `bgpattern`, `header` and `avatar` in the theme's
   `hugo.toml`, so a new site renders without any params.
@@ -100,7 +100,7 @@ are updated:
 ### Libraries
 
 - Bootstrap 4.5.3 CSS + 5.0.1 JS → **5.3.9** for both. The mismatch broke the
-  mobile menu toggle in 1.x.
+  mobile menu toggle in 0.6.x.
 - Font Awesome 5.7.1 → **7.3.1**. The Twitter icon is now the X logo.
 - Removed jQuery 3.6.0 (Bootstrap 5 doesn't need it).
 - Removed Web Font Loader 1.6.28 (unmaintained since 2017) and Google Fonts.
@@ -147,6 +147,8 @@ are updated:
   runs all three linters.
 - Dependabot keeps the actions and lint tools up to date.
 
-## 1.0.0 (2022-04)
+## 0.6.x (2021)
 
-Initial release.
+Releases 0.6.0 to 0.6.3.1. See the
+[GitHub releases](https://github.com/boumannm/larua-hugo-theme/releases)
+for their notes.

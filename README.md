@@ -5,9 +5,9 @@ A card-based blog theme for [Hugo](https://gohugo.io/), a spinoff of the
 
 ![Larua for Hugo](images/screenshot.png)
 
-## What's new in 2.0
+## What's new in 1.0
 
-Version 2.0 is a rewrite for current Hugo. The 1.x theme no longer builds on
+Version 1.0 is a rewrite for current Hugo. The 0.6.x theme no longer builds on
 current Hugo versions; this one needs **Hugo 0.172.0 or newer**.
 
 - **Current Hugo standards.** New template layout (`_partials/`, `_markup/`,
@@ -40,7 +40,7 @@ current Hugo versions; this one needs **Hugo 0.172.0 or newer**.
   colours are now CSS custom properties.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full list, including what to change
-when upgrading from 1.x.
+when upgrading from 0.6.x.
 
 ## Features
 
