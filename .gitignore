@@ -10,3 +10,6 @@ $RECYCLE.BIN/
 
 # OSX
 .DS_Store
+# Hugo build artifacts
+/resources/_gen/
+.hugo_build.lock

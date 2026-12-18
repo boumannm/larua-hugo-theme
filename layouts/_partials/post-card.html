@@ -1,0 +1,23 @@
+{{- /* Post card used on home, list and related sections.
+  Context: dict with "page" (the page) and "class" (column classes). */ -}}
+{{- with .page }}
+<div class="card {{ $.class }}">
+  {{- with .Params.featured }}
+  <a href="{{ $.page.RelPermalink }}"><img src="{{ . | relURL }}" class="homepage-image" alt="{{ $.page.Title }}" title="{{ $.page.Title }}"></a>
+  {{- end }}
+  <div class="card-block">
+    <h2 class="card-title"><a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a></h2>
+    {{- if not $.compact }}
+    <div class="card-actions-top">
+      {{- with .Params.author }}
+      <a href="#"><img src="{{ site.Params.avatar | relURL }}" class="homepage-avatar" alt="{{ . }}" title="{{ . }}"></a>
+      {{- end }}
+      <small class="text-muted badge">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      </small>
+    </div>
+    {{- end }}
+    <div class="card-text">{{ .Summary }}</div>
+  </div>
+</div>
+{{- end }}

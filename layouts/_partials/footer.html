@@ -1,0 +1,25 @@
+<footer class="page-footer"{{ with site.Params.bgpattern }} style="background-image: url('{{ . | relURL }}')"{{ end }}>
+  <div class="top-socials">
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" aria-label="RSS feed"><i class="fas fa-rss"></i></a>
+    {{- end }}
+    {{- with site.Params.social.twitter }}
+    <a href="https://twitter.com/{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    {{- end }}
+  </div>
+  <div class="footer">
+    <p class="text-center">
+      <a href="https://michaelboumann.com/#works" target="_blank" rel="noopener noreferrer">Larua for Hugo</a>
+    </p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js" integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-edRDsV9ULIqKzKjpN/KjyQ7Lp4vUn9usbJuHjH8Sk+k=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/webfont/1.6.28/webfontloader.js"></script>
+<script>
+  WebFont.load({
+    google: {
+      families: ['Lalezar', 'Caudex', 'Libre Franklin:500']
+    }
+  });
+</script>

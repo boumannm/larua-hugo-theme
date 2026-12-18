@@ -1,0 +1,9 @@
+{{- with site.RegularPages.Related . | first 3 }}
+<hr>
+<div class="row">
+  <h3 class="col-12">Similar content</h3>
+  {{- range . }}
+    {{- partial "post-card.html" (dict "page" . "class" "col col-sm-12 col-md-4 col-lg-4" "compact" true) }}
+  {{- end }}
+</div>
+{{- end }}

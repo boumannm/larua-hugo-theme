@@ -1,0 +1,41 @@
+{{ define "main" }}
+<div class="row page-row">
+  <div class="col col-xs-12 col-md-12 col-lg-12 main-content">
+    <article>
+      <div class="post-head">
+        <h1 class="text-center post-title">{{ .Title }}</h1>
+        {{- with .Params.author }}
+        <div class="post-authors text-center">
+          <a href="#"><img src="{{ site.Params.avatar | relURL }}" class="post-avatar" alt="{{ . }}" title="{{ . }}"></a>
+        </div>
+        {{- end }}
+        {{- with .GetTerms "categories" }}
+        <p class="category-item text-center text-muted">
+          {{- range . }}
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{- end }}
+        </p>
+        {{- end }}
+        <div class="post-subitems text-center">
+          <i class="fas fa-clock"></i> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        </div>
+      </div>
+      {{- with .Params.featured }}
+      <div class="d-none d-sm-block d-md-block d-lg-block tag_head_wrap">
+        <div class="tag_heading_home text-center" style="background-image: url('{{ . | relURL }}'); background-repeat: no-repeat; background-size: cover;"></div>
+      </div>
+      {{- end }}
+      <div class="post-content">
+        {{ .Content }}
+        {{- with .GetTerms "tags" }}
+        <p class="post-tags">
+          {{- range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>{{ end }}
+        </p>
+        {{- end }}
+      </div>
+      {{- partial "author-section.html" . }}
+      {{- partial "related.html" . }}
+    </article>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,25 @@
+<header>
+  <nav class="navbar navbar-expand-md navbar-dark justify-content-start">
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarNav" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="logo-fixed d-flex d-sm-flex d-md-flex d-lg-flex">
+      <a href="{{ site.Home.RelPermalink }}"><img src="{{ site.Params.logo | relURL }}" alt="{{ site.Title }}" class="logo-nav navbar-brand hvr-rotate"></a>
+    </div>
+    <div class="brand-logo">{{ site.Title }}</div>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        {{- range site.Menus.main }}
+        <li class="menu-item">
+          <a class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}" href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </nav>
+</header>
+{{- with site.Params.header }}
+<div class="d-none d-sm-block d-md-block d-lg-block tag_head_wrap">
+  <div class="tag_heading_home text-center" style="background-image: url('{{ . | relURL }}'); background-repeat: no-repeat; background-size: cover;"></div>
+</div>
+{{- end }}

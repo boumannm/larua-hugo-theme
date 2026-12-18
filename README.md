@@ -15,29 +15,30 @@ Initial release - April 2022
 ![Larua](https://github.com/boumannm/larua/raw/master/assets/screenshot-desktop.png)
 
 ## Prerequisites
-- Step 1: Install [Hugo](https://gohugo.io/getting-started/installing)
+- Step 1: Install [Hugo](https://gohugo.io/installation/) **v0.158.0 or newer** (tested with v0.172.3).
 - Step 2: Clone Larua-Hugo's repository in your Hugo's **themes** directory.
 
-``` git clone https://github.com/boumannm/larua-hugo-theme```
+```
+git clone https://github.com/boumannm/larua-hugo-theme themes/larua-hugo-theme
+```
 
 # Larua-Hugo's base
 Larua uses the following libraries;
-- Bootstrap 5
-- JQuery (3.1.x)
+- Bootstrap (4.5 CSS, 5.0 JS)
+- jQuery (3.6.x)
 - Font Awesome 5
 - Webfontloader 1.6.28
 
 
-## Config.toml sample
-```
+## hugo.toml sample
+```toml
 baseURL = "https://larua-hugo.mydomain.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Larua for Hugo"
-theme = "larua-hugo"
-contentdir = "content"
-layoutdir = "layouts"
-publishdir = "public"
-canonifyurls = true
+theme = "larua-hugo-theme"
+
+[pagination]
+    pagerSize = 9
 
 [[menu.main]]
     name = "Home"
@@ -56,9 +57,13 @@ canonifyurls = true
     logo = "/images/logo.png"
     bgpattern = "/images/bgpattern.png"
     header = "/images/header/header.jpg"
+    description = "Used for the meta description and social cards."
 
     avatar = "/images/avatar/avatar.jpg"
     authorbio = "This is my biography. It's amazing really."
+
+    [params.social]
+        twitter = "yourhandle"   # optional; shows the Twitter icon in the footer
 
 [taxonomies]
    tag = "tags"
@@ -66,7 +71,7 @@ canonifyurls = true
 ```
 
 ## Content sample
-Create your .md files with the following format and place them in the content folder. 
+Run `hugo new content posts/my-post.md` (the theme's archetype fills in the front matter), or create .md files with the following format in the content folder. Posts need `type: post` to appear on the homepage.
 
 ```
 ---

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="row page-row">
+  <div class="col-12 main-content text-center">
+    <h1>{{ .Title }}</h1>
+    <p class="category-item">
+      {{- range .Data.Terms.Alphabetical }}
+        <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <small class="text-muted">({{ .Count }})</small>
+      {{- end }}
+    </p>
+  </div>
+</div>
+{{ end }}

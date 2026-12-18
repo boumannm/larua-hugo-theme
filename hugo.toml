@@ -1,0 +1,5 @@
+# Theme-level configuration. Project settings in the site's own hugo.toml win.
+[module.hugoVersion]
+  # _partials/, home.html/page.html templates (v0.146) and
+  # site.Language.Locale (v0.158) are required.
+  min = "0.158.0"
