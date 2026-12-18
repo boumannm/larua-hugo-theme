@@ -1,0 +1,13 @@
+{{- /* Taxonomy overview (e.g. /categories/): every term with its page count. */ -}}
+{{ define "main" }}
+<div class="row page-row">
+  <div class="col-12 main-content taxonomy-page text-center">
+    <h1>{{ .Title }}</h1>
+    <ul class="term-list">
+      {{- range .Data.Terms.Alphabetical }}
+      <li><a class="term-pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span class="term-count">{{ .Count }}</span></a></li>
+      {{- end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

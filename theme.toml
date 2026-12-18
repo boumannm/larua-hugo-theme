@@ -1,17 +1,21 @@
 name = "Larua for Hugo"
-license = "GPLv3"
+license = "GPL-3.0-only"
 licenselink = "https://github.com/boumannm/larua-hugo-theme/blob/master/LICENSE"
-description = "A spinoff of Larua for Hugo."
+description = "A clean, card-based blog theme with dark mode, a spinoff of the Larua Ghost theme."
 homepage = "https://github.com/boumannm/larua-hugo-theme"
-tags = [
-  "blog",
-  "minimal",
-  "responsive",
-  "simple",
-  "clean",
-  "personal"
+tags = ["blog", "minimal", "responsive", "simple", "clean", "personal", "dark mode", "bootstrap", "multilingual"]
+features = [
+  "Dark mode (system setting plus toggle)",
+  "Responsive card layout",
+  "Image processing (WebP, lazy loading)",
+  "Table of contents",
+  "GitHub-style alerts",
+  "Related posts",
+  "Open Graph, Twitter cards and schema.org",
+  "Multilingual (English and Dutch included)",
+  "Disqus and Google Analytics",
+  "Self-hosted fonts",
 ]
-min_version = "0.79"
 
 [author]
   name = "Michael Boumann"

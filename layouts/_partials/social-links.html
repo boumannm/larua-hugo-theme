@@ -1,0 +1,15 @@
+{{- /* Icon links for site.Params.social. Values are user names, except
+  mastodon, which takes a full profile URL. Context: any. */ -}}
+{{- $networks := slice
+  (dict "key" "twitter" "icon" "fa-x-twitter" "label" "X" "url" "https://x.com/%s")
+  (dict "key" "bluesky" "icon" "fa-bluesky" "label" "Bluesky" "url" "https://bsky.app/profile/%s")
+  (dict "key" "mastodon" "icon" "fa-mastodon" "label" "Mastodon" "url" "%s")
+  (dict "key" "github" "icon" "fa-github" "label" "GitHub" "url" "https://github.com/%s")
+  (dict "key" "instagram" "icon" "fa-instagram" "label" "Instagram" "url" "https://www.instagram.com/%s/")
+  (dict "key" "linkedin" "icon" "fa-linkedin" "label" "LinkedIn" "url" "https://www.linkedin.com/in/%s/")
+}}
+{{- range $n := $networks }}
+  {{- with index (site.Params.social | default dict) $n.key }}
+  <a href="{{ printf $n.url . }}" rel="me noopener noreferrer" target="_blank" aria-label="{{ $n.label }}"><i class="fa-brands {{ $n.icon }}" aria-hidden="true"></i></a>
+  {{- end }}
+{{- end }}

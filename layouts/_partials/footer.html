@@ -1,0 +1,16 @@
+{{- /* Site footer: RSS and social icons, copyright (site.Copyright) and credit.
+  Called with partialCached: keep it free of page-specific output. */ -}}
+<footer class="page-footer">
+  <div class="top-socials">
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" aria-label="RSS"><i class="fa-solid fa-rss" aria-hidden="true"></i></a>
+    {{- end }}
+    {{- partial "social-links.html" . }}
+  </div>
+  <div class="footer">
+    <p class="text-center">
+      {{- with site.Copyright }}{{ . | markdownify }} &middot; {{ end -}}
+      <a href="https://github.com/boumannm/larua-hugo-theme" target="_blank" rel="noopener noreferrer">Larua for Hugo</a>
+    </p>
+  </div>
+</footer>

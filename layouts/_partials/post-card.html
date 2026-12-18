@@ -1,0 +1,20 @@
+{{- /* Post card for home, list and related sections.
+  Context: dict "page" (page), "class" (column classes), "compact" (bool, hides meta). */ -}}
+{{- $p := .page }}
+<div class="card {{ .class }}">
+  {{- with partial "featured-image.html" (dict "page" $p "src" $p.Params.featured "width" 800) }}
+  <a href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .url }}" class="homepage-image" alt="" loading="lazy" decoding="async"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }}></a>
+  {{- end }}
+  <div class="card-block">
+    <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- if not .compact }}
+    <div class="card-actions-top">
+      {{- with $p.Params.author }}
+      <img src="{{ site.Params.avatar | relURL }}" class="homepage-avatar" alt="{{ T "writtenBy" . }}" title="{{ T "writtenBy" . }}" loading="lazy">
+      {{- end }}
+      <small class="text-body-secondary badge">{{ partial "date.html" $p }}</small>
+    </div>
+    {{- end }}
+    <p class="card-text">{{ $p.Summary | replaceRE `<a class="heading-anchor"[^>]*>.*?</a>` "" | plainify | htmlUnescape | strings.TrimSpace }}</p>
+  </div>
+</div>

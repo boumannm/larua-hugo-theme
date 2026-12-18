@@ -1,0 +1,55 @@
+# Run from the theme root:  hugo server -s exampleSite --themesDir ../..
+baseURL = "https://example.org/"
+locale = "en-us"
+title = "Larua for Hugo"
+theme = "larua-hugo-theme"
+
+[pagination]
+  pagerSize = 6
+
+[[menu.main]]
+  name = "Home"
+  weight = 1
+  pageRef = "/"
+[[menu.main]]
+  name = "Posts"
+  weight = 2
+  pageRef = "/posts"
+[[menu.main]]
+  name = "Categories"
+  weight = 3
+  pageRef = "/categories"
+[[menu.main]]
+  name = "GitHub"
+  weight = 4
+  url = "https://github.com/boumannm/larua-hugo-theme"
+
+[params]
+  description = "A demo of the Larua theme for Hugo."
+  author = "Jane Doe"
+  logo = "/images/logo.png"
+  bgpattern = "/images/bgpattern.png"
+  header = "/images/header/header.jpg"
+  avatar = "/images/avatar/avatar.jpg"
+  authorbio = "Jane writes about travel, photography and the odd recipe. This bio comes from `params.authorbio` and supports **Markdown**."
+  # Comments: fill in your own values from https://giscus.app
+  # [params.giscus]
+  #   repo = "you/your-repo"
+  #   repoId = "R_..."
+  #   category = "Announcements"
+  #   categoryId = "DIC_..."
+
+  [params.social]
+    twitter = "gohugoio"
+
+[markup.goldmark.parser]
+  # Lets the theme's image render hook turn titled images into <figure>s.
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  # Use CSS classes so code blocks follow the theme's light/dark styles.
+  noClasses = false
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"

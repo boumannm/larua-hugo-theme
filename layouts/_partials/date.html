@@ -1,0 +1,3 @@
+{{- /* Localized publication date. Context: page. */ -}}
+<time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format (site.Params.dateFormat | default ":date_medium") }}</time>
+{{- /**/ -}}

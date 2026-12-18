@@ -1,0 +1,11 @@
+{{- /* Home page: paginated cards for all regular pages with `type: post`.
+  Page size comes from [pagination] pagerSize in the project config. */ -}}
+{{ define "main" }}
+<div class="row page-row">
+  {{- $paginator := .Paginate (where site.RegularPages "Type" "post") }}
+  {{- range $paginator.Pages }}
+    {{- partial "post-card.html" (dict "page" . "class" "col-12 col-md-6 col-lg-4") }}
+  {{- end }}
+  {{- partial "pagination.html" . }}
+</div>
+{{ end }}

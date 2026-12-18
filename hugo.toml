@@ -1,0 +1,11 @@
+# Theme defaults. Anything set in the project's own hugo.toml wins.
+
+[module.hugoVersion]
+  # Tested with v0.172.3. Older versions are not supported.
+  min = "0.172.0"
+
+[params]
+  logo = "/images/logo.png"
+  bgpattern = "/images/bgpattern.png"
+  header = "/images/header/header.jpg"
+  avatar = "/images/avatar/avatar.jpg"

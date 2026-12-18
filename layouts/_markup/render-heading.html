@@ -1,0 +1,7 @@
+{{- /* Headings get an id and, for h2-h4, a hover anchor link. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  {{- .Text -}}
+  {{- if and (ge .Level 2) (le .Level 4) }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="{{ T "linkToHeading" }}">#</a>{{ end -}}
+</h{{ .Level }}>
+{{- /**/ -}}

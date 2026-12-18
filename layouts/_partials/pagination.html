@@ -1,0 +1,18 @@
+{{- /* Numbered pager for list pages. Call after .Paginate. Context: page. */ -}}
+{{- $pag := .Paginator }}
+{{- if gt $pag.TotalPages 1 }}
+<nav aria-label="{{ T "pageNavigation" }}" class="pagination-nav col-12">
+  <ul class="pagination justify-content-center">
+    {{- with $pag.Prev }}
+    <li class="page-item"><a href="{{ .URL }}" rel="prev" class="page-link">&laquo; {{ T "prev" }}</a></li>
+    {{- end }}
+    {{- range $pag.Pagers }}
+    {{- $active := eq .PageNumber $pag.PageNumber }}
+    <li class="page-item{{ if $active }} active{{ end }}"><a href="{{ .URL }}" class="page-link"{{ if $active }} aria-current="page"{{ end }}>{{ .PageNumber }}</a></li>
+    {{- end }}
+    {{- with $pag.Next }}
+    <li class="page-item"><a href="{{ .URL }}" rel="next" class="page-link">{{ T "next" }} &raquo;</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

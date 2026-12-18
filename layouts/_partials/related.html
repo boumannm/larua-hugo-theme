@@ -1,0 +1,20 @@
+{{- /* Uses the project's related-content config when it finds matches,
+  otherwise posts that share a tag, then a category. Context: page. */ -}}
+{{- $posts := where site.RegularPages "Type" .Type | complement (slice .) }}
+{{- $related := site.RegularPages.Related . }}
+{{- range $tax := slice "tags" "categories" }}
+  {{- if not $related }}
+    {{- with index $.Params $tax }}
+      {{- $related = where $posts (printf "Params.%s" $tax) "intersect" . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with first 3 $related }}
+<hr>
+<section class="row">
+  <h2 class="col-12 h3">{{ T "similarContent" }}</h2>
+  {{- range . }}
+    {{- partial "post-card.html" (dict "page" . "class" "col-12 col-md-4" "compact" true) }}
+  {{- end }}
+</section>
+{{- end }}

@@ -1,0 +1,37 @@
+{{- /* giscus comments. Context: page. Settings: params.giscus; see
+  docs/configuration.md. The loader script (assets/js/giscus.js) creates the
+  embed with the right light/dark theme and updates it when the theme changes. */ -}}
+{{- $g := site.Params.giscus }}
+{{- /* Languages giscus ships translations for (github.com/giscus/giscus/tree/main/locales). */}}
+{{- $locales := slice "ar" "be" "bg" "ca" "cs" "da" "de" "en" "eo" "es" "eu" "fa" "fr" "gr" "hbs" "he" "hu" "id" "it" "ja" "kh" "ko" "nl" "pl" "pt" "ro" "ru" "th" "tr" "uk" "uz" "vi" "zh-CN" "zh-HK" "zh-TW" }}
+{{- $lang := $g.lang }}
+{{- if not $lang }}
+  {{- $lang = cond (in $locales site.Language.Lang) site.Language.Lang "en" }}
+{{- end }}
+{{- $lightTheme := $g.lightTheme | default "light" }}
+{{- $darkTheme := $g.darkTheme | default "dark" }}
+{{- if eq site.Params.darkMode false }}
+  {{- $darkTheme = $lightTheme }}
+{{- end }}
+{{- $params := dict
+  "repo" $g.repo
+  "repoId" $g.repoId
+  "category" $g.category
+  "categoryId" $g.categoryId
+  "mapping" ($g.mapping | default "pathname")
+  "term" ($g.term | default "")
+  "strict" ($g.strict | default false)
+  "reactions" (ne $g.reactions false)
+  "inputPosition" ($g.inputPosition | default "bottom")
+  "lang" $lang
+  "lightTheme" $lightTheme
+  "darkTheme" $darkTheme
+  "lazy" (ne $g.lazy false)
+}}
+<section class="post-comments">
+  <div class="giscus"></div>
+  {{- $opts := dict "params" $params "minify" hugo.IsProduction "target" "es2019" }}
+  {{- with resources.Get "js/giscus.js" | js.Build $opts | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+</section>

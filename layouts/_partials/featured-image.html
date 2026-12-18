@@ -1,0 +1,31 @@
+{{- /*
+Resolves an image path to a URL, resizing it to WebP when Hugo can process it.
+Looks in the page bundle first, then in assets/, and otherwise uses the path as
+is (static/ or a remote URL).
+
+Context: dict "page" (page), "src" (path or URL), "width" (int, max width),
+"raw" (bool, keep unresolved paths as written instead of making them site-relative).
+Returns: dict "url", "permalink" and, for processed images, "width"/"height".
+*/ -}}
+{{- $out := dict }}
+{{- with .src }}
+  {{- $src := . }}
+  {{- $r := false }}
+  {{- if not (or (strings.HasPrefix $src "http") (strings.HasPrefix $src "//")) }}
+    {{- $r = or ($.page.Resources.Get $src) (resources.Get (strings.TrimPrefix "/" $src)) }}
+  {{- end }}
+  {{- if and $r (eq $r.ResourceType "image") (ne $r.MediaType.SubType "svg") }}
+    {{- if gt $r.Width $.width }}
+      {{- $r = $r.Resize (printf "%dx webp" $.width) }}
+    {{- else }}
+      {{- $r = $r.Process "webp" }}
+    {{- end }}
+    {{- $out = dict "url" $r.RelPermalink "permalink" $r.Permalink "width" $r.Width "height" $r.Height }}
+  {{- else if $r }}
+    {{- $out = dict "url" $r.RelPermalink "permalink" $r.Permalink }}
+  {{- else }}
+    {{- $url := cond (and $.raw (not (strings.HasPrefix $src "/"))) $src ($src | relURL) }}
+    {{- $out = dict "url" $url "permalink" ($src | absURL) }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

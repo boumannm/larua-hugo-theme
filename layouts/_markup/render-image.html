@@ -1,0 +1,12 @@
+{{- /* Markdown images: resized to WebP when they are page or global
+  resources, lazy-loaded, and shown as a <figure> when they have a title
+  and stand on their own line. */ -}}
+{{- $img := partial "featured-image.html" (dict "page" .Page "src" .Destination "width" 1200 "raw" true) }}
+{{- if and .IsBlock .Title }}
+<figure>
+  <img src="{{ $img.url }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with $img.width }} width="{{ . }}"{{ end }}{{ with $img.height }} height="{{ . }}"{{ end }}>
+  <figcaption>{{ .Title | markdownify }}</figcaption>
+</figure>
+{{- else -}}
+<img src="{{ $img.url }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with $img.width }} width="{{ . }}"{{ end }}{{ with $img.height }} height="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

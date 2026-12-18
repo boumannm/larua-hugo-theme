@@ -1,0 +1,61 @@
+{{- /* Single post or page: header, optional table of contents (`toc: true`),
+  content, tags, author box, newer/older links, related posts, comments. */ -}}
+{{ define "main" }}
+<div class="row page-row">
+  <div class="col-12 main-content">
+    <article>
+      <header class="post-head">
+        <h1 class="text-center post-title">{{ .Title }}</h1>
+        {{- with .Params.author }}
+        <div class="post-authors text-center">
+          <img src="{{ site.Params.avatar | relURL }}" class="post-avatar" alt="">
+          <p class="post-author-name">{{ T "writtenBy" . }}</p>
+        </div>
+        {{- end }}
+        {{- with .GetTerms "categories" }}
+        <ul class="term-list">
+          {{- range . }}
+          <li><a class="term-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        <p class="post-subitems text-center">
+          <i class="fa-solid fa-clock" aria-hidden="true"></i>
+          {{ partial "date.html" . }} &middot; {{ T "readingTime" .ReadingTime }}
+        </p>
+        {{- if gt (.Lastmod.Sub .Date).Hours 24 }}
+        <p class="post-updated text-center">
+          {{ T "updated" (.Lastmod | time.Format (site.Params.dateFormat | default ":date_medium")) }}
+        </p>
+        {{- end }}
+      </header>
+      {{- with .Params.featured }}
+      <div class="d-none d-sm-block tag_head_wrap">
+        <div class="tag_heading_home post-cover"></div>
+      </div>
+      {{- end }}
+      {{- if and .Params.toc .Fragments.Identifiers }}
+      <details class="post-toc" open>
+        <summary>{{ T "tableOfContents" }}</summary>
+        {{- /* Hugo's TOC <nav> has no accessible name; add one. */}}
+        {{ replace .TableOfContents `<nav id="TableOfContents">` (printf `<nav id="TableOfContents" aria-label="%s">` (T "tableOfContents")) | safeHTML }}
+      </details>
+      {{- end }}
+      <div class="post-content">
+        {{ .Content }}
+        {{- with .GetTerms "tags" }}
+        <ul class="term-list term-list-start">
+          {{- range . }}
+          <li><a class="term-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- partial "author-section.html" . }}
+      {{- partial "post-nav.html" . }}
+      {{- partial "related.html" . }}
+      {{- partial "comments.html" . }}
+    </article>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,1029 @@
+/* Larua for Hugo
+ *
+ * Loaded after Bootstrap 5.3. Colours live in custom properties so that
+ * dark mode (Bootstrap's data-bs-theme="dark" on <html>) only has to swap
+ * the palette. Override any --larua-* property in your own CSS to restyle.
+ */
+
+/* ---------------------------------------------------------------------------
+   Palette and fonts
+   ------------------------------------------------------------------------- */
+:root {
+	--larua-font-body: 'Caudex', serif;
+	--larua-font-heading: 'Lalezar', cursive;
+	--larua-font-ui: 'Libre Franklin', sans-serif;
+	--larua-text: #000;
+	--larua-heading: #2f313d;
+	--larua-muted: #b5b5b5;
+	--larua-text-muted: #666;
+	--larua-hover: #545454;
+	--larua-hover-soft: #979797;
+	--larua-page: transparent;
+	--larua-surface: #fff;
+	--larua-surface-alt: whitesmoke;
+	--larua-border: #ebebeb;
+	--larua-border-soft: #ededed;
+	--larua-nav-bg: rgb(0 0 0 / 85%);
+	--larua-nav-text: #ebebeb;
+	--larua-footer-bg: #222;
+	--larua-icon-bg: #fff;
+	--larua-icon-text: #000;
+	--larua-rss: #f26522;
+	--larua-accent: #d81f3f;
+	--larua-accent-soft: rgb(216 31 63 / 12%);
+	--larua-radius: 12px;
+	--larua-radius-sm: 8px;
+	--larua-measure: 46rem;
+	--larua-shadow: 0 6px 20px rgb(0 0 0 / 8%);
+	--larua-nav-height: 76px;
+}
+
+[data-bs-theme="dark"] {
+	--larua-text: #e4e4e7;
+	--larua-heading: #f0f0f3;
+	--larua-muted: #8b8b93;
+	--larua-text-muted: #a1a1aa;
+	--larua-hover: #b5b5b5;
+	--larua-hover-soft: #8b8b93;
+	--larua-page: #121316;
+	--larua-surface: #1c1d21;
+	--larua-surface-alt: #26272c;
+	--larua-border: #33343a;
+	--larua-border-soft: #2b2c31;
+	--larua-footer-bg: #0c0d0f;
+	--larua-icon-bg: #26272c;
+	--larua-icon-text: #e4e4e7;
+	--larua-accent: #ff5c77;
+	--larua-accent-soft: rgb(255 92 119 / 15%);
+	--larua-shadow: 0 6px 20px rgb(0 0 0 / 35%);
+}
+
+/* ---------------------------------------------------------------------------
+   Base elements
+   ------------------------------------------------------------------------- */
+html {
+	scroll-padding-top: calc(var(--larua-nav-height) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+::selection {
+	color: var(--larua-text);
+	background: var(--larua-accent-soft);
+}
+
+:focus-visible {
+	outline: 2px solid var(--larua-accent);
+	outline-offset: 2px;
+}
+
+html body {
+	min-width: 320px;
+	line-height: 1.7;
+	height: 100%;
+	font-family: var(--larua-font-body);
+	color: var(--larua-text);
+	background-color: var(--larua-page);
+}
+
+/* Darken the background pattern instead of hiding it. */
+[data-bs-theme="dark"] body {
+	background-blend-mode: multiply;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--larua-heading);
+	font-family: var(--larua-font-heading);
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+p > a {
+	color: var(--larua-text);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+p > a:focus,
+p > a:hover {
+	color: var(--larua-muted);
+}
+
+ul {
+	max-width: 100%;
+	padding-left: 0;
+}
+
+hr {
+	height: 1px;
+	margin-top: 0;
+	padding: 0;
+	border: 0;
+	border-top: 1px solid var(--larua-border-soft);
+	opacity: 1;
+}
+
+pre {
+	padding: 1rem 1.25rem;
+	font-size: 0.875rem;
+	line-height: 1.6;
+	border: 1px solid var(--larua-border);
+	border-radius: var(--larua-radius-sm);
+}
+
+.post-content .highlight {
+	margin-bottom: 1rem;
+}
+
+.post-content .highlight pre {
+	margin-bottom: 0;
+}
+
+blockquote {
+	margin: 1.5rem 0;
+	padding: 15px;
+	font-size: 110%;
+	text-align: center;
+	background-color: var(--larua-surface-alt);
+	border: 2px solid var(--larua-border);
+	border-radius: var(--larua-radius-sm);
+}
+
+blockquote > p {
+	font-style: italic;
+}
+
+blockquote > p:last-child {
+	margin-bottom: 0;
+}
+
+strong {
+	font-weight: 700;
+}
+
+iframe {
+	display: block;
+	max-width: 100%;
+	margin: 20px auto;
+	padding: 50px;
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.row {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Header and navigation
+   ------------------------------------------------------------------------- */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 1030;
+	margin-bottom: -85px;
+}
+
+.navbar {
+	padding-right: 1rem;
+	padding-left: 1rem;
+	background: var(--larua-nav-bg);
+	backdrop-filter: blur(12px) saturate(140%);
+}
+
+.navbar-nav {
+	flex-flow: row nowrap;
+}
+
+.logo-fixed {
+	align-items: center;
+	justify-content: center;
+	height: 48px;
+}
+
+img.logo-nav.navbar-brand {
+	max-width: 100%;
+	max-height: 48px;
+}
+
+.navbar-brand {
+	height: auto;
+	margin-left: 5px;
+	font-size: 16px;
+	font-weight: 600;
+	border-radius: 10px;
+}
+
+.brand-logo {
+	margin-right: 30px;
+	color: #fff;
+}
+
+.menu-item {
+	padding: 10px;
+	list-style-type: none;
+}
+
+.menu-item > a {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.navbar .nav-link,
+.navbar .nav-link.active {
+	padding-right: 15px;
+	padding-left: 15px;
+	color: var(--larua-nav-text);
+	text-shadow: 1px 1px #000;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+	color: var(--larua-hover);
+	text-decoration: none;
+	text-shadow: none;
+	background: rgb(255 255 255 / 80%);
+	border-radius: 5px;
+}
+
+.theme-toggle {
+	margin-left: auto;
+	padding: 6px 10px;
+	color: var(--larua-nav-text);
+	background: none;
+	border: 0;
+	border-radius: 5px;
+}
+
+.theme-toggle .icon-dark,
+[data-bs-theme="dark"] .theme-toggle .icon-light {
+	display: none;
+}
+
+[data-bs-theme="dark"] .theme-toggle .icon-dark {
+	display: inline-block;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+	color: #000;
+	background: rgb(255 255 255 / 80%);
+}
+
+.language-switch .nav-link {
+	text-transform: uppercase;
+}
+
+.tag_heading_home {
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: cover;
+}
+
+/* ---------------------------------------------------------------------------
+   Page layout
+   ------------------------------------------------------------------------- */
+.page-row {
+	width: 100%;
+	max-width: 1200px;
+	margin-right: auto;
+	margin-left: auto;
+	background-color: var(--larua-surface);
+}
+
+.main-content {
+	padding-top: 0;
+	background-color: var(--larua-surface);
+	border: 2px solid var(--larua-border);
+	border-bottom: 0;
+	border-radius: 0 0 5px 5px;
+}
+
+/* ---------------------------------------------------------------------------
+   Post cards
+   ------------------------------------------------------------------------- */
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 15px;
+	background: none;
+	border: 0;
+	transition: all 0.2s ease-in-out;
+}
+
+.card:hover,
+.card:focus-within {
+	transform: translateY(-3px);
+}
+
+.card:hover .card-block,
+.card:focus-within .card-block {
+	box-shadow: var(--larua-shadow);
+}
+
+.homepage-image {
+	width: 100%;
+	max-width: 100%;
+	height: 250px;
+	object-fit: cover;
+	border-radius: var(--larua-radius) var(--larua-radius) 0 0;
+}
+
+.card-block {
+	flex: 1;
+	padding: 14px 16px;
+	background: var(--larua-surface);
+	border: 1px solid var(--larua-border);
+	border-top: 0;
+	border-radius: 0 0 var(--larua-radius) var(--larua-radius);
+	transition: box-shadow 0.2s ease-in-out;
+}
+
+.card-title {
+	display: -webkit-box;
+	margin-top: 15px;
+	overflow: hidden;
+	font-size: 125%;
+	line-height: 1.25;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.card-title a {
+	color: var(--larua-text);
+}
+
+.card-title a:hover {
+	color: var(--larua-hover);
+	text-decoration: none;
+}
+
+/* The whole card is clickable through its title link. */
+.card-title a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.card-actions-top {
+	margin-bottom: 10px;
+}
+
+.card-text {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+}
+
+.badge {
+	font-weight: 500;
+	color: var(--larua-muted);
+}
+
+.homepage-avatar {
+	width: 35px;
+	height: 35px;
+	border-radius: 5px;
+	object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------------
+   Articles
+   ------------------------------------------------------------------------- */
+article {
+	margin-right: auto;
+	margin-bottom: 15px;
+	margin-left: auto;
+	padding-top: 15px;
+	overflow-wrap: break-word;
+}
+
+.post-head {
+	margin-bottom: 30px;
+}
+
+.post-title {
+	margin-top: 0;
+}
+
+.post-authors {
+	margin-top: 30px;
+}
+
+.post-avatar {
+	width: 75px;
+	height: 75px;
+	object-fit: cover;
+	border-radius: var(--larua-radius-sm);
+}
+
+
+.term-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+	margin: 20px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.post-content .term-list {
+	padding-left: 0;
+}
+
+.post-content .term-list li {
+	margin: 0;
+	padding: 0;
+	line-height: inherit;
+	list-style: none;
+}
+
+.term-list.term-list-start {
+	justify-content: flex-start;
+}
+
+.term-pill {
+	display: inline-block;
+	padding: 2px 12px;
+	color: var(--larua-text);
+	text-decoration: none;
+	background: var(--larua-surface-alt);
+	border: 1px solid var(--larua-border);
+	border-radius: 999px;
+}
+
+.term-pill:hover,
+.term-pill:focus-visible {
+	color: var(--larua-text);
+	text-decoration: none;
+	background: var(--larua-border);
+	border-color: var(--larua-hover-soft);
+}
+
+.term-pill .term-count {
+	margin-left: 4px;
+	color: var(--larua-text-muted);
+	font-size: 85%;
+}
+
+.taxonomy-page {
+	padding-bottom: 30px;
+}
+
+.post-author-name {
+	margin-top: 8px;
+	margin-bottom: 0;
+	color: var(--larua-text-muted);
+}
+
+.post-subitems {
+	margin-top: 30px;
+	font-weight: 300;
+}
+
+.fa-clock {
+	margin-right: 10px;
+}
+
+.post-content,
+.post-toc,
+.author-profile,
+.post-nav,
+.post-comments {
+	max-width: var(--larua-measure);
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.post-content {
+	padding: 10px;
+	font-size: 1.075rem;
+}
+
+.post-content h1 {
+	margin-top: 35px;
+	font-family: var(--larua-font-ui);
+	font-size: 210%;
+}
+
+.post-content h2 {
+	margin-top: 35px;
+	font-size: 180%;
+}
+
+.post-content h3 {
+	margin-top: 35px;
+	font-size: 165%;
+}
+
+.post-content h4 {
+	margin-top: 35px;
+	font-size: 140%;
+}
+
+.post-content ul,
+.post-content ol {
+	padding-left: 40px;
+}
+
+.post-content li {
+	margin-right: 40px;
+	padding: 5px;
+	line-height: 35px;
+}
+
+.post-content ul li {
+	list-style-type: square;
+}
+
+.post-content ol li {
+	text-align: justify;
+}
+
+.post-content a {
+	color: var(--larua-text);
+}
+
+.post-content img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 20px auto;
+	border-radius: var(--larua-radius-sm);
+}
+
+.post-content figure {
+	margin: 20px 0;
+	text-align: center;
+}
+
+.post-content figcaption {
+	color: var(--larua-text-muted);
+	font-size: 90%;
+}
+
+/* Heading anchors from the render-heading hook. */
+.heading-anchor {
+	margin-left: 0.4em;
+	color: var(--larua-muted);
+	font-size: 0.7em;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+:is(h2, h3, h4):hover > .heading-anchor,
+.heading-anchor:focus-visible {
+	opacity: 1;
+}
+
+/* Table of contents (front matter: toc: true). */
+.post-toc {
+	margin-bottom: 20px;
+	padding: 15px 20px;
+	background: var(--larua-surface-alt);
+	border: 1px solid var(--larua-border);
+	border-radius: var(--larua-radius-sm);
+}
+
+.post-toc summary {
+	font-family: var(--larua-font-heading);
+	font-size: 125%;
+	cursor: pointer;
+}
+
+.post-toc ul {
+	margin-bottom: 0;
+	padding-left: 1.2em;
+}
+
+.post-toc li {
+	list-style-type: none;
+}
+
+.post-toc a:hover {
+	color: var(--larua-hover);
+}
+
+/* GitHub-style alerts from the render-blockquote hook. */
+.alert-quote {
+	text-align: left;
+	border-width: 1px;
+}
+
+.alert-quote .alert-heading {
+	font-family: var(--larua-font-ui);
+	font-size: 100%;
+	font-weight: 600;
+}
+
+.alert-quote > p {
+	font-style: normal;
+}
+
+
+.post-updated {
+	color: var(--larua-text-muted);
+	font-size: 90%;
+}
+
+/* Previous / next post. */
+.post-nav {
+	display: flex;
+	gap: 20px;
+	justify-content: space-between;
+	padding: 20px 10px;
+	border-top: 1px solid var(--larua-border);
+}
+
+.post-nav a {
+	max-width: 48%;
+	color: var(--larua-text);
+}
+
+.post-nav a:hover {
+	color: var(--larua-hover);
+}
+
+.post-nav .post-nav-next {
+	margin-left: auto;
+	text-align: right;
+}
+
+.post-nav small {
+	display: block;
+	color: var(--larua-text-muted);
+}
+
+/* Comments (giscus or Disqus). */
+.post-comments {
+	padding: 20px 10px;
+	border-top: 1px solid var(--larua-border);
+}
+
+/* ---------------------------------------------------------------------------
+   Author section
+   ------------------------------------------------------------------------- */
+.author-profile {
+	padding-top: 25px;
+	padding-bottom: 25px;
+	border-top: 1px solid var(--larua-border);
+}
+
+img.avatar {
+	display: block;
+	width: 100px;
+	height: 100px;
+	margin: 25px auto 0;
+	object-fit: cover;
+	border-radius: var(--larua-radius-sm);
+}
+
+.author-bio-text {
+	padding: 20px;
+}
+
+.author-social {
+	margin-top: 50px;
+}
+
+.author-social a {
+	margin-right: 10px;
+	color: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+   Pagination
+   ------------------------------------------------------------------------- */
+.pagination-nav {
+	width: 100%;
+}
+
+.pagination {
+	height: 100px;
+	margin-bottom: 0;
+	padding: 15px 0;
+
+	--bs-pagination-color: var(--larua-text);
+	--bs-pagination-hover-color: var(--larua-hover);
+	--bs-pagination-bg: var(--larua-surface);
+	--bs-pagination-active-color: var(--larua-text);
+	--bs-pagination-active-bg: var(--larua-border);
+	--bs-pagination-active-border-color: var(--larua-hover-soft);
+	--bs-pagination-focus-box-shadow: 0 0 0 0.2rem var(--larua-accent-soft);
+
+	gap: 6px;
+}
+
+.page-link,
+.page-item:first-child .page-link,
+.page-item:last-child .page-link {
+	border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------------------- */
+footer {
+	z-index: 999;
+	width: 100%;
+	height: 200px;
+	overflow: hidden;
+}
+
+.page-footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding-top: 15px;
+	background: var(--larua-footer-bg);
+}
+
+.top-socials {
+	position: relative;
+	z-index: 9999;
+	display: block;
+	text-align: center;
+}
+
+.top-socials i {
+	box-sizing: content-box;
+	width: 1.25em;
+	margin-right: 5px;
+	margin-left: 5px;
+	padding: 15px;
+	color: var(--larua-icon-text);
+	font-size: 1.5em;
+	background-color: var(--larua-icon-bg);
+	border-radius: 5px;
+}
+
+.top-socials a:hover i {
+	color: #000;
+	background: #ebebeb;
+}
+
+.top-socials a:hover .fa-rss {
+	color: var(--larua-rss);
+}
+
+.footer p {
+	margin-top: 25px;
+}
+
+.footer a,
+.footer p {
+	color: #fff;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.footer a {
+	text-decoration: underline;
+}
+
+.footer a:hover {
+	color: #ebebeb;
+}
+
+/* ---------------------------------------------------------------------------
+   Logo animation
+   ------------------------------------------------------------------------- */
+.hvr-rotate {
+	display: inline-block;
+	vertical-align: middle;
+	box-shadow: 0 0 1px rgb(0 0 0 / 0%);
+	transform: perspective(1px) translateZ(0);
+	transition-duration: 0.3s;
+	transition-property: transform;
+}
+
+.hvr-rotate:hover,
+.hvr-rotate:focus,
+.hvr-rotate:active {
+	transform: rotate(15deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hvr-rotate,
+	.card,
+	.heading-anchor {
+		transition: none;
+	}
+
+	.hvr-rotate:hover,
+	.hvr-rotate:focus,
+	.hvr-rotate:active,
+	.card:hover,
+	.card:focus-within {
+		transform: none;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Breakpoints
+   ------------------------------------------------------------------------- */
+
+/* Below md: the navbar collapses into a full-screen menu. */
+@media (width <= 767.98px) {
+	.tag_head_wrap {
+		height: 300px;
+	}
+
+	.card,
+	.card-block {
+		border: 0;
+	}
+
+	.card-text {
+		display: block;
+	}
+
+	.navbar .nav-link {
+		text-align: center;
+		text-shadow: none;
+	}
+
+	.navbar-nav {
+		flex-direction: column;
+	}
+
+	.navbar-collapse {
+		height: 100vh;
+		transition-duration: 0.5s;
+	}
+
+	.navbar-collapse .navbar-nav .menu-item {
+		text-align: center;
+	}
+
+	.navbar-collapse .navbar-nav .menu-item a {
+		font-size: 2em;
+		text-transform: uppercase;
+	}
+
+	.navbar-collapse .navbar-nav .menu-item a:hover {
+		color: var(--larua-hover-soft);
+		text-decoration: none;
+		text-shadow: none;
+		background: none;
+	}
+}
+
+/* Phones */
+@media (width <= 575.98px) {
+	.site-header {
+		margin-bottom: 0;
+	}
+
+	.main-content {
+		margin-top: 0;
+	}
+
+	.card {
+		padding-bottom: 30px;
+	}
+
+	.card-block,
+	.post-content {
+		padding: 0;
+	}
+
+	.card-title {
+		font-size: 110%;
+	}
+
+	h1 {
+		margin-top: 0;
+		font-size: 2rem;
+	}
+
+	h2 {
+		font-size: 1.7rem;
+	}
+
+	h3 {
+		font-size: 1.4rem;
+	}
+
+	h4 {
+		font-size: 1.1rem;
+	}
+
+	.author-bio-text {
+		margin-right: auto;
+		margin-left: auto;
+		text-align: center;
+	}
+
+	.homepage-avatar {
+		width: 25px;
+		height: 25px;
+	}
+
+	.post-content ul,
+	.post-content ol {
+		padding-left: 20px;
+	}
+
+	.post-content li {
+		margin-right: 0;
+	}
+
+	iframe {
+		padding: 15px;
+	}
+}
+
+/* Large phones */
+@media (width >= 576px) and (width <= 767.98px) {
+	.tag_heading_home {
+		position: relative;
+		top: 0;
+		height: 100%;
+	}
+
+	h1 {
+		font-size: 120%;
+	}
+
+	iframe {
+		padding: 25px;
+	}
+}
+
+/* Tablets */
+@media (width >= 768px) and (width <= 991.98px) {
+	.site-header {
+		margin-top: -15px;
+	}
+
+	.navbar {
+		margin-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	.menu-item {
+		margin-top: 5px;
+	}
+
+	.tag_heading_home {
+		position: relative;
+		top: 0;
+		height: 350px;
+		min-height: 350px;
+	}
+
+	.card-text {
+		display: block;
+	}
+
+	.navbar .nav-link {
+		text-shadow: none;
+	}
+
+	h1 {
+		font-size: 120%;
+	}
+}
+
+/* Desktop */
+@media (width >= 992px) {
+	.tag_heading_home {
+		height: 425px;
+	}
+}

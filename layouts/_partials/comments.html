@@ -1,0 +1,16 @@
+{{- /* Comments below a post. Context: page.
+
+  giscus is used when params.giscus.repo is set, otherwise Disqus when
+  services.disqus.shortname is set. `comments: false` in front matter turns
+  comments off for one post. Override this partial for any other system. */ -}}
+{{- $giscusRepo := "" }}
+{{- with site.Params.giscus }}{{ $giscusRepo = .repo }}{{ end }}
+{{- if ne .Params.comments false }}
+  {{- if $giscusRepo }}
+    {{- partial "comments/giscus.html" . }}
+  {{- else if site.Config.Services.Disqus.Shortname }}
+<section class="post-comments">
+  {{ partial "disqus.html" . | strings.TrimSpace | safeHTML }}
+</section>
+  {{- end }}
+{{- end }}

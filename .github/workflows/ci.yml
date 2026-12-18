@@ -1,0 +1,48 @@
+# Builds the example site with the minimum and the latest tested Hugo, then
+# validates the HTML, CSS and JavaScript.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo: ["0.172.0", "0.172.3"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hugo ${{ matrix.hugo }}
+        run: |
+          base="https://github.com/gohugoio/hugo/releases/download/v${{ matrix.hugo }}"
+          file="hugo_${{ matrix.hugo }}_linux-amd64.tar.gz"
+          curl -fsSLO "$base/$file"
+          curl -fsSL "$base/hugo_${{ matrix.hugo }}_checksums.txt" | grep " $file\$" | sha256sum -c -
+          tar -xzf "$file" -C /usr/local/bin hugo
+          hugo version
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Install lint tools
+        run: npm install --no-audit --no-fund
+
+      - name: Build example site
+        run: npm run build
+
+      - name: Validate HTML
+        run: npm run lint:html
+
+      - name: Lint CSS
+        run: npm run lint:css
+
+      - name: Lint JavaScript
+        run: npm run lint:js
