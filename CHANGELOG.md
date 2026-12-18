@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-18)
+
+- The theme is now a Hugo Module (`go.mod` with module path
+  `github.com/boumannm/larua-hugo-theme`). Add it with `[[module.imports]]`
+  instead of cloning it; see the README. Cloning and submodules still work.
+
 ## 1.0.0 (2026-12-18)
 
 A rewrite for current Hugo. The 0.6.x theme stopped building on recent Hugo

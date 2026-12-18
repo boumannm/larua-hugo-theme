@@ -60,13 +60,30 @@ when upgrading from 0.6.x.
 ## Quick start
 
 1. Install [Hugo](https://gohugo.io/installation/) **0.172.0 or newer**.
-2. Add the theme to your site:
+2. Add the theme to your site, in one of two ways:
 
-   ```sh
-   git clone https://github.com/boumannm/larua-hugo-theme themes/larua-hugo-theme
+   **As a Hugo Module** (needs [Go](https://go.dev/dl/)). Run
+   `hugo mod init github.com/you/your-site` once in your site folder, then
+   add to `hugo.toml`:
+
+   ```toml
+   [module]
+     [[module.imports]]
+       path = "github.com/boumannm/larua-hugo-theme"
    ```
 
-3. Set `theme = "larua-hugo-theme"` in your `hugo.toml` (full example below).
+   Update later with `hugo mod get -u github.com/boumannm/larua-hugo-theme`.
+
+   **As a Git clone or submodule** (no Go needed):
+
+   ```sh
+   git submodule add https://github.com/boumannm/larua-hugo-theme themes/larua-hugo-theme
+   ```
+
+   and set `theme = "larua-hugo-theme"` in your `hugo.toml`.
+
+3. Configure the theme (full example below; with a module import, leave out
+   the `theme` line).
 4. Create a post. The archetype fills in the front matter:
 
    ```sh
