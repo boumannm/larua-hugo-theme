@@ -1,6 +1,6 @@
 {{- /* Navigation bar (main menu, language switch, dark mode toggle) and the
   site-wide cover image (site.Params.header). Context: page. */ -}}
-<header>
+<header class="site-header">
   <nav class="navbar navbar-expand-md navbar-dark justify-content-start" aria-label="{{ site.Title }}">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="{{ T "toggleNavigation" }}">
       <span class="navbar-toggler-icon"></span>
@@ -28,7 +28,7 @@
     </div>
     {{- if ne site.Params.darkMode false }}
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ T "toggleTheme" }}" title="{{ T "toggleTheme" }}">
-      <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon icon-light" aria-hidden="true"></i><i class="fa-solid fa-sun icon-dark" aria-hidden="true"></i>
     </button>
     {{- end }}
   </nav>

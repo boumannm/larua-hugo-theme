@@ -17,6 +17,8 @@ footer, copy `themes/larua-hugo-theme/layouts/_partials/footer.html` to
 | `_partials/head.html` | Everything in `<head>` |
 | `_partials/header.html` | Navbar and cover image |
 | `_partials/footer.html` | Footer (cached; keep it free of page-specific output) |
+| `_partials/comments.html` | Picks giscus or Disqus |
+| `_partials/comments/giscus.html` | giscus container and loader |
 | `_partials/post-card.html` | One card |
 | `_partials/author-section.html` | Author box |
 | `_partials/related.html` | Related posts |
@@ -36,7 +38,7 @@ copying anything else:
 | --- | --- |
 | `_partials/hooks/head-end.html` | End of `<head>`: extra CSS, analytics, meta tags |
 | `_partials/hooks/body-end.html` | End of `<body>`: scripts, widgets |
-| `_partials/comments.html` | Under each post. The theme version shows Disqus when configured |
+| `_partials/comments.html` | Under each post. The theme version shows giscus or Disqus when configured |
 
 Example `layouts/_partials/hooks/head-end.html` that adds your own stylesheet
 from `assets/css/custom.css`:
@@ -70,9 +72,14 @@ stylesheet (loaded through `hooks/head-end.html`):
 | `--larua-muted`, `--larua-text-muted` | Decorative grey, readable secondary text |
 | `--larua-hover`, `--larua-hover-soft` | Link hover colours |
 | `--larua-page`, `--larua-surface`, `--larua-surface-alt` | Page background, content area, quotes and TOC |
-| `--larua-border`, `--larua-border-soft`, `--larua-border-dotted` | Borders |
+| `--larua-border`, `--larua-border-soft` | Borders |
 | `--larua-nav-bg`, `--larua-nav-text` | Navbar |
 | `--larua-footer-bg`, `--larua-icon-bg`, `--larua-icon-text`, `--larua-rss` | Footer and social icons |
+| `--larua-accent`, `--larua-accent-soft` | Keyboard focus rings and text selection |
+| `--larua-radius`, `--larua-radius-sm` | Corner radius of cards, and of images, code and quotes |
+| `--larua-measure` | Maximum width of post text (default `46rem`, about 75 characters) |
+| `--larua-shadow` | Card shadow on hover |
+| `--larua-nav-height` | Navbar height, used so anchor links don't land under the sticky navbar |
 
 Bootstrap 5.3 components (alerts, pagination) switch to their dark variants on
 their own, because the theme sets `data-bs-theme` on `<html>`.

@@ -11,4 +11,9 @@ export default [
       globals: globals.browser,
     },
   },
+  {
+    // Built by js.Build as an ES module; '@params' is provided by Hugo.
+    files: ['assets/js/giscus.js'],
+    languageOptions: { sourceType: 'module' },
+  },
 ];

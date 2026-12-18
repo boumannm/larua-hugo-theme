@@ -40,14 +40,67 @@ Image params (`header` and `bgpattern`) accept a path in `static/`, a path in
 `assets/` (the image then gets resized and converted to WebP), or a URL.
 `logo`, `favicon` and `avatar` are used as written.
 
-## Services
+## Comments
+
+The theme supports two comment systems. giscus is used when
+`params.giscus.repo` is set; otherwise Disqus, when
+`services.disqus.shortname` is set. Turn comments off for one post with
+`comments: false` in its front matter. For anything else, override
+`layouts/_partials/comments.html`.
+
+### giscus
+
+[giscus](https://giscus.app) stores comments as GitHub Discussions. Readers
+sign in with GitHub. It's free, has no ads and doesn't track visitors.
+
+1. Use a **public** GitHub repository (it can be the one your site lives in).
+2. Turn on Discussions in the repository settings.
+3. Install the [giscus app](https://github.com/apps/giscus) on that repository.
+4. Go to <https://giscus.app>, enter the repository and pick a discussion
+   category ("Announcements" is a good choice: only maintainers and giscus can
+   create discussions there). Copy the four IDs from the generated snippet.
+
+```toml
+[params.giscus]
+  repo = "you/your-repo"
+  repoId = "R_kgDO..."
+  category = "Announcements"
+  categoryId = "DIC_kwDO..."
+```
+
+Optional settings:
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `mapping` | `pathname` | How a page finds its discussion: `pathname`, `url`, `title`, `og:title`, `specific` or `number` |
+| `term` | none | The search term or discussion number for `specific` and `number` |
+| `strict` | `false` | Match discussions by an exact hash of the title |
+| `reactions` | `true` | Show reactions on the post |
+| `inputPosition` | `bottom` | `top` puts the comment box above the comments |
+| `lang` | site language | giscus UI language; falls back to `en` when giscus doesn't support the site language |
+| `lightTheme` | `light` | [giscus theme](https://github.com/giscus/giscus/tree/main/styles/themes) in light mode |
+| `darkTheme` | `dark` | giscus theme in dark mode |
+| `lazy` | `true` | Load comments only when the reader scrolls near them |
+
+The comments follow the site's dark mode toggle without reloading.
+
+### Disqus
+
+```toml
+[services.disqus]
+  shortname = "your-shortname"
+```
+
+Disqus shows ads on its free plan and loads third-party trackers, so EU sites
+need consent before loading it.
+
+## Analytics
 
 | Setting | Effect |
 | --- | --- |
-| `[services.disqus] shortname` | Disqus comments under posts. Turn off per post with `comments: false` |
 | `[services.googleAnalytics] id` | Google Analytics 4, through Hugo's embedded partial |
 
-Privacy settings for both live under Hugo's
+Privacy settings for Disqus and Google Analytics live under Hugo's
 [`[privacy]`](https://gohugo.io/configuration/privacy/) section.
 
 ## Recommended Markdown settings

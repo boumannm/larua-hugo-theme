@@ -21,6 +21,11 @@ current Hugo versions; this one needs **Hugo 0.172.0 or newer**.
   GitHub-style alerts (`> [!NOTE]`) and image captions.
 - **Better posts.** Reading time, localized dates, an "Updated" date,
   newer/older post links, and related posts that actually show up.
+- **Comments with giscus.** GitHub Discussions-based comments that follow dark
+  mode. Disqus is still supported.
+- **A lighter, cleaner look.** Same fonts, colours and layout, with a
+  comfortable reading width for posts, a sticky navbar, softer cards, tag pills
+  and roomier code blocks.
 - **SEO and sharing.** Open Graph, Twitter/X cards and schema.org metadata,
   with your featured image as the share image.
 - **Updated libraries.** Bootstrap 5.3.9 (CSS and JS now match), Font Awesome
@@ -48,7 +53,8 @@ when upgrading from 1.x.
   Instagram, LinkedIn)
 - Pagination, taxonomy pages and a 404 page
 - Open Graph, Twitter/X cards and schema.org
-- Disqus comments and Google Analytics through Hugo's built-in services
+- Comments with giscus (GitHub Discussions, follows dark mode) or Disqus
+- Google Analytics through Hugo's built-in service
 - English and Dutch; add your own language in `i18n/`
 
 ## Quick start
@@ -111,6 +117,13 @@ copyright = "© 2026 Jane Doe"
   # darkMode = false        # light only, no toggle
   # dateFormat = ":date_long"
 
+  # Comments with giscus; IDs from https://giscus.app (see docs/configuration.md)
+  # [params.giscus]
+  #   repo = "janedoe/blog"
+  #   repoId = "R_..."
+  #   category = "Announcements"
+  #   categoryId = "DIC_..."
+
   [params.social]
     twitter = "janedoe"      # user name, also used for Twitter/X cards
     github = "janedoe"
@@ -160,7 +173,7 @@ empty hook partials instead:
 
 - `layouts/_partials/hooks/head-end.html`: end of `<head>`
 - `layouts/_partials/hooks/body-end.html`: end of `<body>`
-- `layouts/_partials/comments.html`: replace Disqus with giscus or anything else
+- `layouts/_partials/comments.html`: use a comment system other than giscus or Disqus
 
 Colours and fonts are CSS custom properties (`--larua-*`). See
 [docs/customization.md](docs/customization.md).

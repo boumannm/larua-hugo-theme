@@ -4,7 +4,7 @@
   "description": "Development tooling for the Larua Hugo theme. Not needed to use the theme.",
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "hugo -s exampleSite --themesDir ../.. --environment production --panicOnWarning --printUnusedTemplates",
+    "build": "hugo -s exampleSite --themesDir ../.. --environment production --panicOnWarning",
     "serve": "hugo server -s exampleSite --themesDir ../..",
     "lint:html": "html-validate \"exampleSite/public/**/*.html\"",
     "lint:css": "stylelint \"assets/css/*.css\"",

@@ -63,8 +63,11 @@ versions because `.Hugo.Generator` was removed.
   featured image is used as the share image.
 - Social links for X, Bluesky, Mastodon, GitHub, Instagram and LinkedIn
   (`params.social`), in the footer and the author box.
-- Disqus (`services.disqus.shortname`, off per post with `comments: false`)
-  and Google Analytics (`services.googleAnalytics.id`).
+- Comments with giscus (`params.giscus`): GitHub Discussions-based, no ads or
+  tracking, lazy-loaded, and the comment theme follows the dark mode toggle.
+  Disqus (`services.disqus.shortname`) remains supported. Comments can be
+  turned off per post with `comments: false`.
+- Google Analytics (`services.googleAnalytics.id`).
 - Language switch for multilingual sites; English and Dutch translations.
 - Extension points: `hooks/head-end.html`, `hooks/body-end.html`,
   `comments.html`.
@@ -73,6 +76,26 @@ versions because `.Hugo.Generator` was removed.
 - Syntax highlighting styles for light and dark mode (with
   `markup.highlight.noClasses = false`).
 - An `exampleSite` with demo posts.
+
+### Design
+
+The fonts, grey palette, cover image and card layout are unchanged. Details
+are updated:
+
+- Post text is limited to a readable width (about 75 characters per line),
+  with a little more line height and balanced heading breaks.
+- The navbar stays at the top while scrolling, with a frosted-glass blur.
+  Anchor links land below it.
+- Cards have a solid hairline border instead of a dotted one, rounder corners,
+  titles over two lines instead of one, and a small lift on hover. The whole
+  card is clickable, and cards in a row line up at the bottom.
+- Categories and tags are shown as pills; the category overview shows counts.
+- Code blocks have padding, rounded corners and tighter line spacing.
+- The post header shows "Written by …" under the avatar.
+- The dark mode button shows a moon or a sun.
+- Keyboard focus rings and text selection use the red from the logo.
+- Smooth scrolling and the hover lift are off when the visitor prefers
+  reduced motion.
 
 ### Libraries
 
@@ -96,6 +119,11 @@ versions because `.Hugo.Generator` was removed.
   show plain text, clamped to four lines.
 - List bullets no longer hang outside the content on phones.
 - Empty author box is hidden when there is no bio and no social links.
+- The content box on short pages (the category overview, the 404 page)
+  shrank to the width of its text.
+- Dutch translations: clearer wording ("startpagina", "Direct naar de
+  inhoud", "Inhoudsopgave"), and the CAUTION and WARNING alert titles were
+  swapped so the red alert has the stronger word.
 
 ### Cleanup
 

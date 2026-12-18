@@ -8,15 +8,16 @@
         <h1 class="text-center post-title">{{ .Title }}</h1>
         {{- with .Params.author }}
         <div class="post-authors text-center">
-          <img src="{{ site.Params.avatar | relURL }}" class="post-avatar" alt="{{ T "writtenBy" . }}" title="{{ T "writtenBy" . }}">
+          <img src="{{ site.Params.avatar | relURL }}" class="post-avatar" alt="">
+          <p class="post-author-name">{{ T "writtenBy" . }}</p>
         </div>
         {{- end }}
         {{- with .GetTerms "categories" }}
-        <p class="category-item text-center text-body-secondary">
+        <ul class="term-list">
           {{- range . }}
-          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          <li><a class="term-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
           {{- end }}
-        </p>
+        </ul>
         {{- end }}
         <p class="post-subitems text-center">
           <i class="fa-solid fa-clock" aria-hidden="true"></i>
@@ -43,9 +44,11 @@
       <div class="post-content">
         {{ .Content }}
         {{- with .GetTerms "tags" }}
-        <p class="post-tags">
-          {{- range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>{{ end }}
-        </p>
+        <ul class="term-list term-list-start">
+          {{- range . }}
+          <li><a class="term-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
         {{- end }}
       </div>
       {{- partial "author-section.html" . }}

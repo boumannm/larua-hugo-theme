@@ -11,7 +11,7 @@ npm run lint
 ```
 
 `npm run lint` builds `exampleSite` in production mode with
-`--panicOnWarning --printUnusedTemplates`, then runs:
+`--panicOnWarning`, so any Hugo warning fails the build, then runs:
 
 - **html-validate** (`html-validate:recommended`) on every generated page.
   Hugo's `/page/1/` redirect stubs are skipped (`.htmlvalidateignore`).
@@ -19,6 +19,10 @@ npm run lint
   `no-descending-specificity` is off; `.stylelintrc.json` says why.
   `fonts.css` and `syntax.css` are generated and not linted.
 - **ESLint** (recommended rules) on `assets/js/`.
+
+`--printUnusedTemplates` is not part of the build: the example site doesn't
+configure giscus, so that partial would always be reported. Run it by hand
+after removing templates to catch leftovers.
 
 CI (`.github/workflows/ci.yml`) runs the same steps with the minimum and the
 latest tested Hugo version. When you raise the minimum, update the version

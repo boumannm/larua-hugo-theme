@@ -32,6 +32,13 @@ theme = "larua-hugo-theme"
   header = "/images/header/header.jpg"
   avatar = "/images/avatar/avatar.jpg"
   authorbio = "Jane writes about travel, photography and the odd recipe. This bio comes from `params.authorbio` and supports **Markdown**."
+  # Comments: fill in your own values from https://giscus.app
+  # [params.giscus]
+  #   repo = "you/your-repo"
+  #   repoId = "R_..."
+  #   category = "Announcements"
+  #   categoryId = "DIC_..."
+
   [params.social]
     twitter = "gohugoio"
 
